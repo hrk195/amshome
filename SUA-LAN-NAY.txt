@@ -1,0 +1,74 @@
+BẢN SỬA 1.0.3+5 — GHI RÕ TỪNG THAY ĐỔI
+=====================================
+
+1. MÀN HÌNH CHÍNH — MỤC "CHỨC NĂNG" ĐÚNG THỨ TỰ ANDROID
+   File: lib/features/modules/module_registry.dart, lib/features/home/home_page.dart
+   - Ngay dưới ảnh đại diện (trang chủ) có khối "Chức năng" gồm đúng 6 mục, đúng thứ tự:
+       1. Cửa Hàng
+       2. Lịch làm việc
+       3. Tài liệu
+       4. Tài liệu sản phẩm Samsung
+       5. Doanh số
+       6. Báo cáo WhatsApp
+   - Các nhóm cũ (Công việc hằng ngày / Thị trường & bán hàng / ...) vẫn nằm bên dưới,
+     không mất chức năng nào.
+   - Thêm 2 module mới: "Tài liệu sản phẩm Samsung" (dùng API sản phẩm thật
+     /api/ewo/Product/ewo_Products_GetList) và "Doanh số"
+     (/api/sell/SellOuts/SellOut_Result_GetList).
+
+2. TRONG "CỬA HÀNG" — LỊCH LÀM VIỆC ĐỨNG TRƯỚC, RỒI MỚI TỚI TÊN SHOP
+   File: lib/features/shops/shop_list_page.dart
+   - Tiêu đề màn hình đổi thành "Cửa Hàng".
+   - Mục đầu tiên là ô "Lịch làm việc" (bấm vào mở bảng công tháng),
+     phía dưới mới là danh sách tên shop như trước.
+
+3. BẤM TÊN SHOP — BẢN ĐỒ VỊ TRÍ + 3 NÚT DƯỚI CÙNG
+   File: lib/features/shops/shop_detail_page.dart, lib/widgets/osm_map_card.dart
+   - Phía trên là BẢN ĐỒ vị trí shop (ghép ô bản đồ OpenStreetMap theo toạ độ thật
+     của shop, có ghim đỏ ở giữa + địa chỉ). Shop chưa có toạ độ thì hiện dòng
+     "Cửa hàng chưa có toạ độ trên hệ thống".
+   - Thanh dưới cùng có 3 nút: [Thông tin] [Ảnh tổng quan] [Công Việc]
+       • Thông tin: mã shop, tên, địa chỉ, loại, số ca, toạ độ, ca làm việc hôm nay.
+       • Ảnh tổng quan: lưới ảnh của shop (ảnh trong lịch + ảnh chấm công), bấm vào xem to.
+       • Công Việc: "Danh sách công việc" (các ca/việc hôm nay) + khối "Chấm công"
+         với 4 ô Vào • Ra • Vào • Ra và 2 nút Chấm công vào / Chấm công ra.
+
+4. LỖI ẢNH KHÔNG LẤP VÀO Ô CHẤM CÔNG TRÊN iOS — ĐÃ SỬA
+   File: lib/features/attendance/attendance_slots.dart,
+         lib/features/attendance/attendance_page.dart
+   - Trước đây màn Chấm công chỉ có 2 nút, không có ô ảnh; giờ có đúng 4 ô
+     "Chấm công vào / Chấm công ra / Chấm công vào / Chấm công ra".
+   - Chấm lần 1 → ảnh lấp ô 1; lần 2 → ô 2; lần 3 → ô 3; lần 4 → ô 4.
+     Ô đã chấm hiện ảnh + dải đen có giờ (vd: 07:42:33 27-11-2026), góc phải có dấu ✓.
+     Ô chưa chấm hiện khung camera trống "Chưa chấm".
+   - Sau khi gửi chấm công thành công, app tự đọc lại bảng công hôm nay
+     (lọc theo đúng cửa hàng) nên ảnh hiện ra ngay, không cần tải lại app.
+   - Có bộ đếm "x/4 lần" ở góc phải khối Chấm công.
+   - Bấm vào ảnh đã chấm → mở to toàn màn hình, zoom 2 ngón.
+
+5. LỊCH LÀM VIỆC — BẤM ẢNH LÀ PHÓNG TO
+   File: lib/features/schedule/work_schedule_page.dart, lib/widgets/photo_viewer.dart
+   - Bấm vào ngày có ảnh, bấm tiếp vào ảnh nhỏ → mở ảnh toàn màn hình (zoom 2 ngón),
+     tiêu đề ghi rõ "Chấm công vào/ra • giờ", đóng bằng nút X.
+   - Áp dụng cho cả ảnh ở ô chấm công và ảnh trong tab Ảnh tổng quan.
+
+6. DÒNG CHỮ ĐỎ IN LÊN ẢNH KHI TẢI ẢNH LÊN — ĐÚNG DẠNG DÀI
+   File: lib/core/file_upload.dart
+   - Trước đây chỉ in "07:42:33 27-11-2026". Nay in đúng như bản Android:
+        SAMSUNG - ShopCode: C004500802 - Date: 27/11/2026 07:42:33
+   - Vẫn gửi kèm vertical-align=top, horizontal-align=left nên chữ nằm góc trên trái ảnh,
+     đúng font/cỡ chữ do server vẽ (giống hệt ảnh chấm công Android).
+   - Mã shop được truyền tự động từ cửa hàng đang chấm công; không phải nhập tay.
+
+7. BÁO CÁO WHATSAPP (MỤC MỚI)
+   File: lib/features/reports/whatsapp_report_page.dart
+   - Tổng hợp lịch hôm nay + giờ chấm công thật (vào/ra lần 1, lần 2), số lần chấm x/4
+     thành một đoạn văn bản báo cáo; có nút "Copy báo cáo để gửi WhatsApp".
+
+GHI CHÚ KHI BUILD
+-----------------
+- Xem file HUONG-DAN-BUILD-IPA.txt để build bản cài (.ipa) trên máy Mac.
+- Bản này được sửa và kiểm tra cú pháp trên máy không có Flutter SDK,
+  nên chưa chạy được `flutter analyze` / `flutter build`. Khi build nếu có lỗi,
+  gửi lại nguyên dòng lỗi để sửa tiếp.
+- Không có ảnh chấm công cũ nào bị dùng lại. Muốn chấm thử thì chụp ảnh mới trong app.

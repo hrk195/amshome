@@ -1,0 +1,97 @@
+AMS iOS – HƯỚNG DẪN BUILD IPA (bản đã sửa)
+=========================================
+
+0. NÓI TRƯỚC CHO RÕ (đừng mất thời gian)
+----------------------------------------
+Máy tao chạy Linux, KHÔNG có macOS/Xcode → tao không xuất .ipa trực tiếp được.
+Đây là giới hạn toolchain thật, không phải né. Và tao cũng không ký IPA hộ được:
+ký cần Apple ID + chứng chỉ của mày.
+
+Đường duy nhất ra .ipa unsigned mà mày không cần Mac = GitHub Actions
+(GitHub cho Mac runner free cho repo public). Bản workflow trong zip này
+đã được sửa để chạy được, không phải bản cũ.
+
+
+1. ĐÃ SỬA NHỮNG GÌ
+------------------
+a) ios/Flutter/Generated.xcconfig  (file cũ trỏ FLUTTER_ROOT=/tmp/flutter)
+   → Workflow giờ xoá file này trước khi `flutter pub get`.
+   Để nguyên thì pod install đọc sai đường dẫn Flutter và chết ngay.
+   File này cũng nằm trong .gitignore nên đừng commit nó.
+
+b) Deployment target 12.0 → 15.0  (3 chỗ trong project.pbxproj,
+   AppFrameworkInfo.plist, và Podfile post_install)
+   Lý do: Xcode 16.x/26 build với target 12 hay văng warning→error ở pod,
+   và toàn bộ plugin mày xài (geolocator 12, permission_handler 11,
+   image_picker 1.1, path_provider, shared_preferences) đều OK ở 15.0.
+   Máy mày là iOS 26 nên 15.0 không ảnh hưởng gì.
+
+c) Podfile: thêm CODE_SIGNING_ALLOWED=NO / CODE_SIGNING_REQUIRED=NO /
+   CODE_SIGN_IDENTITY='' cho toàn bộ pod → build unsigned không đòi team.
+
+d) Workflow mới (.github/workflows/ios-build.yml):
+   - runs-on: macos-15 (macos-14 sắp bị GitHub bỏ)
+   - tự dò Xcode 16.2/16.3/16.1/16.0… (Flutter 3.24.5 chỉ được test với
+     Xcode 16.x; runner mới mặc định Xcode 26 → chết)
+   - Flutter ghim 3.24.5 (khớp pubspec.lock sẵn có)
+   - xoá Pods/Podfile.lock/build cũ trước khi build
+   - build: flutter build ios --release --no-codesign
+   - đóng gói: Payload/Runner.app → xoá _CodeSignature, .DS_Store, __MACOSX
+     → zip ra AMS-unsigned.ipa
+   - in ra CFBundleIdentifier / MinimumOSVersion / version để mày kiểm tra
+   - upload artifact 30 ngày; nếu fail thì upload log để tao soi
+
+
+2. CÁCH CHẠY (5 phút thao tác, ~15 phút máy chạy)
+------------------------------------------------
+B1. Push zip này lên một repo GitHub (public hay private đều được,
+    private thì Mac runner trừ quota free 2000 phút/tháng, 1 lần build ~10-15 phút).
+B2. Vào tab Actions → chọn "Build iOS IPA (unsigned)" → Run workflow.
+B3. Đợi xanh → mở run → phần Artifacts → tải AMS-unsigned-ipa.
+B4. Giải nén ra AMS-unsigned.ipa.
+
+Lưu ý: .github/workflows/ios-build.yml PHẢI nằm đúng thư mục đó.
+Nếu mày đã có file cũ tên khác (ios-build.yml), xoá nó đi, đừng để 2 file
+cùng build.
+
+
+3. CÀI LÊN IPHONE iOS 26
+------------------------
+IPA unsigned KHÔNG cài trực tiếp được. Phải ký lại bằng Apple ID của mày:
+
+Cách A – Sideloadly (Windows/Mac, dễ nhất):
+  - Cài Sideloadly + iTunes (bản không phải Microsoft Store)
+  - Cắm iPhone, kéo file .ipa vào, nhập Apple ID → Start
+  - Chứng chỉ free hết hạn sau 7 NGÀY, hết hạn phải ký lại
+  - Free Apple ID: tối đa 3 app cùng lúc
+
+Cách B – AltStore / SideStore: tương tự, cần máy tính để refresh 7 ngày/lần.
+
+Cách C – Apple Developer 99$/năm: chứng chỉ 1 năm, cài được cho người khác,
+  hoặc đưa lên TestFlight. App doanh nghiệp dùng lâu dài thì nên đi đường này.
+
+TrollStore: KHÔNG dùng được, nó chỉ chạy trên iOS ≤ 17.0. Máy mày iOS 26 là
+không có cửa đó.
+
+
+4. VỀ iOS 26
+------------
+Build bằng SDK iOS 18 vẫn chạy bình thường trên iPhone iOS 26. Không cần
+Xcode 26. Chỉ cần deployment target ≥ 15 (đã set) và app ký đúng.
+
+
+5. CHECKLIST TRƯỚC KHI ĐỔ LỖI CHO BUILD
+---------------------------------------
+- Bundle ID đang là: vn.acacy.ams. Nếu Apple ID của mày đã có app trùng ID
+  thì Sideloadly báo lỗi ký → đổi trong Xcode/pbxproj thành cái khác
+  (vd: vn.acacy.ams2) rồi build lại.
+- Info.plist đã có đủ NSCamera / NSLocation / NSPhotoLibrary / NSMicrophone:
+  OK, tao đã kiểm, không thiếu cái nào.
+- Base URL đang hardcode trong lib/core/api_client.dart
+  (https://ewo-id.acacy.vn) → KHÔNG cần --dart-define. Build ra là gọi API thật.
+
+6. NẾU WORKFLOW ĐỎ
+------------------
+Gửi tao log của bước fail (hoặc tải artifact build-failure-logs). Tao sửa
+thẳng trong file chứ không đoán. Ba chỗ chết phổ biến nhất đã xử lý sẵn:
+Xcode quá mới, Xcode thiếu (target 12), và Generated.xcconfig trỏ /tmp/flutter.
