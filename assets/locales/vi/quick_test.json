@@ -1,0 +1,12 @@
+{
+  "quick.test.title.quick.test": "Quick Test",
+  "quick_test.status.completed": "Đã hoàn thành",
+  "quick_test.status.not.completed": "Chưa hoàn thành",
+  "quick_test.msg.confirm.exit": "@error\nNếu bạn thoát ra, bạn sẽ phải làm lại. Bạn chắc chắn muốn thoát?",
+  "quick_test.msg.result.failed": "Kết quả làm bài @surveyName của bạn:\n Không Đạt\n Vui lòng làm lại bài Quick Test để có thể làm việc.",
+  "quick_test.msg.result.passed": "Bạn đã xuất sắc hoàn thành",
+  "quick_test.msg.not.completed.test": "Bạn chưa hoàn thành quick test: @surveyName",
+  "quick_test.msg.unanswered.questions": "Bạn chưa hoàn thành các câu hỏi sau:@unansweredQuestions",
+  "quick_test.msg.no.answer.submitted": "Bạn chưa gửi câu trả lời.",
+  "quick_test.title.correct.answer": "Đáp án đúng:"
+}

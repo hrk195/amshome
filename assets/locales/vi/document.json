@@ -1,0 +1,22 @@
+{
+  "document.title.document": "Tài liệu",
+  "document.hint.search.document": "Tìm kiếm tài liệu",
+  "document.title.list.document": "Danh sách tài liệu",
+  "document.lbl.file.attach": "File đính kèm",
+  "document.lbl.copy.url": "File đính kèm",
+  "document.lbl.content": "Nội dung",
+  "document.lbl.copy.temp": "Đã sao chép vào bộ nhớ tạm",
+  "document.lbl.no.link.doc": "Không có link tài liệu",
+  "document.find.document": "Tìm tài liệu",
+  "document.title.notifications": "Thông báo",
+  "document.title.from.date": "Từ ngày",
+  "document.title.to.date": "Đến ngày",
+  "document.title.start.date": "Ngày bắt đầu",
+  "document.title.end.date": "Ngày kết thúc",
+  "document.title.created.date": "Ngày tạo",
+  "document.title.group": "Nhóm",
+  "document.filter.title.resetFilter": "Thiết lập lại",
+  "document.filter.title.onFilter": "Áp dụng",
+  "document.filter.lbl.all": "Tất cả",
+  "document.msg.no.document.found": "Không có tài liệu cần tìm kiếm"
+}

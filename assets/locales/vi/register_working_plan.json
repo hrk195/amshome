@@ -1,0 +1,7 @@
+{
+  "register_working_plan.title.register_working_plan" : "Thêm lịch làm việc",
+  "register_working_plan.hint.search.shop": "Tìm kiếm mã, tên hoặc địa chỉ cửa hàng gần đúng",
+  "register_working_plan.msg.choose_shop_first": "Vui lòng chọn cửa hàng trước",
+  "register_working_plan.msg.register_working_plan_success": "Đăng ký lịch làm việc thành công",
+  "register_working_plan.msg.confirm_register_working_plan": "Bạn có chắc muốn đăng ký lịch làm việc: \n@shopNames"
+}

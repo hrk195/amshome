@@ -1,0 +1,11 @@
+{
+  "choose.project.title.list.project": "Danh sách dự án",
+  "choose.project.msg.exist.app": "Bạn có muốn thoát ứng dụng không ?",
+  "choose.project.title.search.project": "Tìm dự án",
+  "choose.project.hint.search.project": "Tìm tên gần đúng",
+  "choose.project.msg.loading.project": "Đang tải danh sách dự án",
+  "choose.project.msg.loading.checkProjectInfo": "Kiểm tra thông tin dự án",
+  "choose_project.msg.missing_domain": "Dự án thiếu thông tin domain",
+  "choose_project.title.logout": "Đăng xuất",
+  "choose_project.msg.not_authorized": "Tài khoản chưa được phân quyền quản lý"
+}

@@ -1,0 +1,23 @@
+{
+  "field_register.title.field_coaching": "Field Coaching",
+  "field_register.title.field_word": "Field Working",
+  "field_register.title.choose_type": "Chọn loại",
+  "field_register.title.choose_survey": "Chọn bộ khảo sát",
+  "field_register.title.register": "Đăng ký",
+  "field_register.title.choose_employee": "Chọn nhân viên",
+  "field_register.title.content": "Nội dung",
+  "field_register.title.confirm": "Xác nhận",
+  "field_register.msg.shop.empty": "Mã QR này không có cửa hàng nào",
+  "field_register.title.survey_form": "Bộ khảo sát",
+  "field_register.title.employees": "Danh sách nhân viên (@employees)",
+  "field_register.title.employee": "Nhân viên",
+  "field_register.title.instruction": "Hướng dẫn nhanh:",
+  "field_register.msg.note": "- Làm Field Working (FW): Chỉ cần nhấn nút \"LƯU\"{icon}\n- Làm Field Coaching (FC): Vui lòng nhấn [+Đăng ký] & thêm thông tin trước khi nhấn nút \"LƯU\"{icon}",
+  "field_register.msg.confirm_register_fc_fw_wp": "Bạn xác nhận đăng ký Lịch làm việc , Field Working, Field Coaching tại cửa hàng @shopName hôm nay ?",
+  "field_register.msg.confirm_register_fw_wp": "Bạn chưa đăng ký Field Coaching, bạn xác nhận đăng ký Lịch làm việc và Field Working tại cửa hàng @shopName hôm nay ?",
+  "field_register.title.register_fc_fw": "Đăng ký Field Coaching/ Field Working",
+  "field_register.title.working_plan_fw": "Lịch làm việc và Field Working",
+  "field_register.title.working_plan_fc_fw": "Lịch làm việc , Field Working, Field Coaching",
+  "field_register.msg.register.success": "Đăng ký @title thành công",
+  "field_register.msg.confirm.delete.item": "Bạn muốn xoá nội dung số [@row]"
+}

@@ -1,0 +1,20 @@
+{
+  "notifications.title.notifications": "Thông báo",
+  "notifications.title.from.date": "Từ ngày",
+  "notifications.title.to.date": "Đến ngày",
+  "notifications.title.not.read": "Chưa đọc",
+  "notifications.title.next": "Đọc tiếp",
+  "notifications.title.seen": "Đã xem",
+  "notifications.title.read_all": "Đọc tất cả",
+  "notifications.title.new": "Mới",
+  "notifications.title.empty": "Chưa có thông báo",
+  "notifications.message.empty": "Thông báo trong khoảng thời gian đã chọn sẽ hiện ở đây",
+  "notifications.title.notification": "Thông báo",
+  "notifications.msg.delete.success": "Xóa thông báo thành công",
+  "notifications.msg.mail.subject": "Mail thông báo hệ thống",
+  "notifications.msg.send.mail.failed": "Gửi mail thất bại",
+  "notifications.msg.send.notification.failed": "Gửi thông báo thất bại",
+  "notifications.msg.error.function_not_found": "Không tìm thấy chức năng @function",
+  "notifications.msg.error.missing_shop_info": "Thông báo @notifyId thiếu thông tin cửa hàng, không thể đánh dấu đã đọc. Liên hệ Admin để được hỗ trợ",
+  "notifications.msg.error.missing_notify_info": "Thông báo không hợp lệ, không thể đánh dấu đã đọc. Liên hệ Admin để được hỗ trợ"
+}

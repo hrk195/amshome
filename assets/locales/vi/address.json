@@ -1,0 +1,11 @@
+{
+  "address.title.province": "Tỉnh/Thành phố",
+  "address.title.district": "Quận/Huyện",
+  "address.title.ward": "Phường/Xã",
+  "address.title.house_number": "Số nhà",
+  "address.title.street_name": "Tên đường",
+  "address.title.select_province": "Chọn tỉnh/thành",
+  "address.title.select_district": "Chọn quận/huyện",
+  "address.title.select_ward": "Chọn phường/xã",
+  "address.title.search_approximate_name": "Tìm tên gần đúng"
+}

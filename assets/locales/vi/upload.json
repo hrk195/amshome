@@ -1,0 +1,8 @@
+{
+  "upload.msg.upload.failed": "Upload thất bại",
+  "upload.msg.start.upload": "Bắt đầu upload",
+  "upload.msg.uploading.file": "Đang upload file",
+  "upload.msg.uploading.report.data": "Đang upload dữ liệu báo cáo",
+  "upload.msg.completing.work.result": "Đang hoàn tất work result",
+  "upload.msg.upload.success": "Upload thành công"
+}
